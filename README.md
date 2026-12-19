@@ -6,9 +6,7 @@
 
 ## 实机测试
 
-我用助手实测了一局，全程没有掉下平台。超过 **25,000 分** 后，我就主动结束了测试。助手最后一次读到的分数是 **25,277 分**。
-
-这是同一局的累计得分，助手中途暂停过几次。有些落点会偏离平台中心。换台电脑或调整窗口大小后，表现可能会有差异。
+这局过了 **25,000 分** 还没掉下去，我就手动停了，最后记录是 **25,277 分**。中间助手暂停过几次，每次都接着同一局跳。有几跳没踩到正中心，但都站稳了。
 
 ## 从源码开始
 
@@ -30,7 +28,7 @@
 | --- | --- | --- |
 | [wangshub/wechat_jump_game](https://github.com/wangshub/wechat_jump_game) | 通过截图估计跳跃距离、优先查找画面上方候选平台的经典思路。经下列参考资料了解。 | [Vision.cs](Vision.cs) 逐行查找平台，按窗口比例换算距离。 |
 | [zeal-up/wechat_jump_game](https://github.com/zeal-up/wechat_jump_game) 的 [检测器](https://github.com/zeal-up/wechat_jump_game/blob/main/detector.py) 与 [算法说明](https://github.com/zeal-up/wechat_jump_game/blob/main/docs/algorithm.md) | 顶面连续列合并、白色定心点的形状与高度筛选、横坐标与中心高度的透视关系。 | `RefineTop`、`Aim` 用 C# 实现，按 372 像素宽度归一化，结合棋子位置约束高度。 |
-| 开发时提供的 DeepSeek 方案 `wechat_jump_win.zip` | `win_jump.py` 的客户区截图、按压计时和异常复盘，`jump_auto.py` 的逐行背景估计、二维测距和标注预览。包内另附的 `detector.py` 来自上列项目。 | [Jump.cs](Jump.cs) 和 [Vision.cs](Vision.cs) 采用 Windows Forms、GDI+ 与 Win32 实现。参考包没有随仓库分发。 |
+| DeepSeek 写的 Python 版 `wechat_jump_win.zip` | `win_jump.py` 的客户区截图、按压计时和异常复盘，`jump_auto.py` 的逐行背景估计、二维测距和标注预览。包内另附的 `detector.py` 来自上列项目。 | [Jump.cs](Jump.cs) 和 [Vision.cs](Vision.cs) 采用 Windows Forms、GDI+ 与 Win32 实现。参考包没有随仓库分发。 |
 
 本项目在以上思路的基础上实现了双帧稳定性检查、近距离圆台弧线校验、跳前跳后边缘对齐、分距离校准和本地记录。相关代码见 [Vision.cs](Vision.cs)、[Landing.cs](Landing.cs) 和 [Tests.cs](Tests.cs)。开发、调试和文档整理使用了 OpenAI Codex。
 
