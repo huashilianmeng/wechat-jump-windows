@@ -1,0 +1,22 @@
+# Local game records, diagnostics and desktop captures
+/history.csv
+/diagnostic/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.log
+
+# Build output and personal workspace files
+*.exe
+*.pdb
+*.zip
+*.user
+.vs/
+.idea/
+bin/
+obj/
+/v1/
+/dist/
+.env
+.env.*
